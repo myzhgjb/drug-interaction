@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用药安全核查助手 · 企业智能体演示</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:#ec4899;--accent-dark:#ec4899;--accent-soft:#ec489918}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">💊</div>
+    <div><h1>用药安全核查助手<span class="beta">演示 Demo</span></h1>
+      <p>多药联用前，先把相互作用过一遍</p></div>
+  </div>
+  <div class="badges"><span class="badge">医疗健康</span>
+    <span class="badge alt">知识整合</span>
+    <span class="badge">前端交互演示 · 数据为模拟样例</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-view="dashboard">📊 工作台</button>
+  <button class="tab" data-view="chat">💬 智能对话</button>
+  <button class="tab" data-view="workflow">🔄 任务流</button>
+  <button class="tab" data-view="knowledge">📚 知识库</button>
+  <button class="tab" data-view="audit">📜 审计日志</button>
+</nav>
+
+<main>
+<section class="view active" id="view-dashboard">
+  <h2 class="sec-title">核心指标</h2>
+  <div class="kpis">
+      <div class="kpi"><div class="kpi-label">今日核查处方</div>
+        <div class="kpi-value">2,486 张</div><div class="kpi-change">+7.2%</div></div>
+      <div class="kpi"><div class="kpi-label">相互作用检出</div>
+        <div class="kpi-value">186 例</div><div class="kpi-change">其中严重 12 例</div></div>
+      <div class="kpi"><div class="kpi-label">核查耗时</div>
+        <div class="kpi-value">0.8 s</div><div class="kpi-change">原 6 min</div></div>
+      <div class="kpi"><div class="kpi-label">干预采纳率</div>
+        <div class="kpi-value">91.3%</div><div class="kpi-change">+5.6%</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3>业务数据概览 <span class="pill">实时模拟</span></h3>
+      <table><thead><tr><th>处方号</th><th>联用药物</th><th>风险等级</th><th>建议</th></tr></thead><tbody>
+        <tr><td>RX-1208-482</td><td>华法林 + 布洛芬</td><td>B 严重</td><td>换药</td></tr>
+        <tr><td>RX-1208-476</td><td>他汀 + 克拉霉素</td><td>C 中度</td><td>暂停他汀</td></tr>
+        <tr><td>RX-1208-463</td><td>二甲双胍 + 造影剂</td><td>B 严重</td><td>停用 48h</td></tr>
+        <tr><td>RX-1208-451</td><td>ACEI + 螺内酯</td><td>C 中度</td><td>监测血钾</td></tr>
+        <tr><td>RX-1208-438</td><td>头孢 + 酒精</td><td>D 禁忌</td><td>禁酒</td></tr>
+      </tbody></table></div>
+    <div>
+      <div class="card"><h3>Agent 能力</h3><div class="cap-list">
+        <span class="cap">相互作用扫描</span>
+        <span class="cap">特殊人群剂量</span>
+        <span class="cap">干预建议</span>
+      </div><h3>快捷操作</h3><div class="quick">
+        <button data-quick="立即生成今日分析报告">立即生成今日分析报告 →</button>
+        <button data-quick="查看全部异常与待办">查看全部异常与待办 →</button>
+        <button data-quick="导出可溯源结果清单">导出可溯源结果清单 →</button>
+        <button data-quick="切换为自动执行模式">切换为自动执行模式 →</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-chat">
+  <h2 class="sec-title">智能对话 · 点击问题查看带引用的回答</h2>
+  <div class="chat-layout">
+    <div class="qa-list"><h3>试试这些问题</h3><div id="qlist"></div></div>
+    <div class="chat-box">
+      <div class="chat-head"><span class="status-dot"></span>
+        用药安全核查助手 <span class="pill">在线 · 引用可溯源</span></div>
+      <div class="chat-body" id="chatbody">
+        <div class="empty">👈 点击左侧问题，查看 Agent 如何结合知识库作答</div>
+      </div>
+      <div class="chat-foot"><span>演示环境：回答来自预置业务样例，非真实模型调用</span>
+        <span id="chatcount">0 轮对话</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-workflow">
+  <h2 class="sec-title">任务执行流 · 点击环节展开详情</h2>
+  <div class="card"><div class="flow" id="flow"></div></div>
+</section>
+
+<section class="view" id="view-knowledge">
+  <h2 class="sec-title">企业知识空间 · 按部门与岗位隔离</h2>
+  <div class="card">
+    <input class="search" id="docsearch" placeholder="搜索文档名称，例如：手册 / 规范 / 2026">
+    <div class="doc-grid" id="docgrid">
+        <div class="doc" data-name="药物相互作用数据库 2026.pdf"><div class="doc-icon">📄</div>
+          <div class="doc-name">药物相互作用数据库 2026.pdf</div>
+          <div class="doc-meta"><span>18,240 片段</span><span>2026-11-30</span></div></div>
+        <div class="doc" data-name="肾功能不全用药指南.docx"><div class="doc-icon">📄</div>
+          <div class="doc-name">肾功能不全用药指南.docx</div>
+          <div class="doc-meta"><span>126 片段</span><span>2026-09-20</span></div></div>
+        <div class="doc" data-name="妊娠期用药安全分级表.xlsx"><div class="doc-icon">📄</div>
+          <div class="doc-name">妊娠期用药安全分级表.xlsx</div>
+          <div class="doc-meta"><span>892 片段</span><span>2026-10-12</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-audit">
+  <h2 class="sec-title">操作审计 · 全链路可追溯</h2>
+  <div class="card"><ul class="audit" id="auditlist"></ul></div>
+</section>
+</main>
+
+<footer>用药安全核查助手 · 企业智能体前端交互演示 · 纯静态实现，无后端依赖</footer>
+<div class="toast" id="toast"></div>
+<script>
+const PROJECT = {
+  "name": "用药安全核查助手",
+  "chats": [
+    [
+      "这个处方有相互作用吗？",
+      "检出 2 项：① 华法林 + 布洛芬 —— 显著增加出血风险（严重度 B），建议改用对乙酰氨基酚；② 阿托伐他汀 + 克拉霉素 —— 肌病风险升高（严重度 C），建议暂停他汀或换用阿奇霉素。请医师确认。",
+      "《药物相互作用数据库》2026 · 规则 DDI-0881 / DDI-1204"
+    ],
+    [
+      "肾功能不全患者剂量怎么调？",
+      "患者 eGFR 32 mL/min/1.73m²（CKD 3b 期）。二甲双胍需减量至 500 mg qd 并监测乳酸；依那普利起始剂量减半；避免长期使用 NSAIDs。请补充患者体重和合并用药以便完整评估。",
+      "《肾功能不全用药指南》表 2 · eGFR 分层"
+    ],
+    [
+      "孕妇能用这个药吗？",
+      "该药（左氧氟沙星）妊娠期禁用 —— FDA 分类 C，动物实验显示幼年动物软骨损害风险。建议改用青霉素类或头孢类（需皮试）。请确认孕周与过敏史。",
+      "《妊娠期用药安全分级》2026 · 药品说明书"
+    ]
+  ],
+  "steps": [
+    [
+      "处方解析",
+      "完成",
+      "药品 / 剂量 / 频次结构化"
+    ],
+    [
+      "相互作用扫描",
+      "完成",
+      "2,486 张处方，规则库 1.8 万条"
+    ],
+    [
+      "特殊人群校验",
+      "完成",
+      "肝肾 / 妊娠 / 老年"
+    ],
+    [
+      "风险分级",
+      "完成",
+      "严重 12 例 / 中度 174 例"
+    ],
+    [
+      "医师干预",
+      "待确认",
+      "干预建议推送处方医师"
+    ]
+  ],
+  "features": [
+    "相互作用扫描",
+    "特殊人群剂量",
+    "干预建议"
+  ],
+  "domain": "医疗健康"
+};
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* 视图切换 */
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.classList.remove('active'));
+  $$('.view').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  $('#view-' + t.dataset.view).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}));
+
+/* 问题列表与对话 */
+let rounds = 0;
+PROJECT.chats.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'qbtn'; b.textContent = c[0]; b.dataset.i = i;
+  b.onclick = () => ask(i, b);
+  $('#qlist').appendChild(b);
+});
+
+function ask(i, btn) {
+  $$('.qbtn').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  const box = $('#chatbody');
+  if (box.querySelector('.empty')) box.innerHTML = '';
+  const [q, a, src] = PROJECT.chats[i];
+  box.insertAdjacentHTML('beforeend',
+    `<div class="msg user"><div class="avatar">我</div><div class="bubble">${q}</div></div>`);
+  const wrap = document.createElement('div');
+  wrap.className = 'msg';
+  wrap.innerHTML = `<div class="avatar">🤖</div><div class="bubble"><span class="ans"></span>
+    <span class="source">📎 引用来源：${src}</span></div>`;
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+  const target = wrap.querySelector('.ans');
+  let n = 0;
+  const timer = setInterval(() => {
+    n += 3; target.textContent = a.slice(0, n);
+    box.scrollTop = box.scrollHeight;
+    if (n >= a.length) clearInterval(timer);
+  }, 12);
+  rounds++;
+  $('#chatcount').textContent = rounds + ' 轮对话';
+}
+
+/* 任务流 */
+PROJECT.steps.forEach((s, i) => {
+  const cls = s[1] === '完成' ? 'done' : (s[1].includes('待') ? 'pending' : '');
+  const el = document.createElement('div');
+  el.className = 'step ' + cls;
+  el.innerHTML = `<div class="step-dot">${cls === 'done' ? '✓' : (i+1)}</div>
+    <div class="step-body"><div class="step-name"><span>${s[0]}</span>
+      <span class="pill ${cls === 'done' ? 'ok' : (cls === 'pending' ? 'warn' : '')}">${s[1]}</span></div>
+      <div class="step-detail">${s[2]}</div></div>`;
+  el.onclick = () => el.classList.toggle('open');
+  $('#flow').appendChild(el);
+});
+
+/* 知识库搜索 */
+$('#docsearch').oninput = e => {
+  const k = e.target.value.trim().toLowerCase();
+  $$('.doc').forEach(d => d.style.display =
+    d.dataset.name.toLowerCase().includes(k) ? '' : 'none');
+};
+
+/* 快捷操作 / Toast */
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+$$('.quick button').forEach(b => b.onclick = () => toast('✅ ' + b.dataset.quick + '：演示环境已模拟执行'));
+
+/* 审计日志 */
+const auditEvents = [
+  ['14:02:18', '任务触发', PROJECT.name + ' 收到处理请求'],
+  ['14:02:19', '权限校验', '已验证部门与岗位可见范围'],
+  ['14:02:21', '知识检索', '命中企业知识空间 ' + PROJECT.docs.length + ' 份文档'],
+  ['14:02:24', '规则执行', '业务规则与约束校验完成'],
+  ['14:02:26', '人工门禁', '高风险动作进入待确认队列'],
+  ['14:02:27', '结果留痕', '输入输出写入审计日志（模拟）'],
+];
+auditEvents.forEach(e => {
+  $('#auditlist').insertAdjacentHTML('beforeend',
+    `<li><time>${e[0]}</time><span class="tag">${e[1]}</span><span>${e[2]}</span></li>`);
+});
+</script>
+</body>
+</html>
